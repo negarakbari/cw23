@@ -19,3 +19,4 @@ export const getEvent = async (): Promise<CalendarEvent[]> => {
     date: new Date(event.date),
   }));
 };
+
