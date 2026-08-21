@@ -1,10 +1,12 @@
+
 import { Plus, Search, SlidersHorizontal } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { QueryClient, useMutation } from "@tanstack/react-query";
 import axios from "axios";
-import { revalidateTag } from "next/cache";
+import { Course } from "@/types/course";
+import next from "next";
 const courseData = {
   title: "React tow",
   teacher: "Prof. ali Smith",
@@ -31,18 +33,16 @@ export default function CourseTabs({
   search,
   setSearch,
 }: Props) {
-  async function postData(Data) {
+  async function postData(Data:Course) {
     const response = await axios.post(
       "http://localhost:5000/courses",
       Data
     );
+
   }
 
   const {mutate} = useMutation({
     mutationFn: postData,
-    onSuccess: async () => {
-      revalidateTag("course", "max");
-    },
   });
 
   return (
